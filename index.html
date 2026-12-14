@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOES EXTENSION — Sandal &amp; Sepatu Wanita</title>
+<link rel="icon" href="assets/logo-extension-store.jpg">
+<meta name="description" content="SHOES EXTENSION, toko sandal dan sepatu wanita dari Kabupaten Bogor. Belanja lewat Shopee, Toco, Lazada, TikTok Shop, atau beli langsung via WhatsApp customer service 0851-5677-9493.">
+<style>
+  :root{
+    --bg:#0D0B09; --rose:#C9A46A; --rose-dark:#A9853F; --gold:#E6C98A;
+    --ink:#F3EAD9; --muted:#B8AB94; --card:#171310; --line:#33291D;
+    --soft:#221B13; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  header{position:sticky;top:0;background:rgba(13,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .brand span{color:var(--rose)}
+  .nav a.btn{flex:none}
+  .btn{display:inline-block;background:var(--rose);color:#171310;text-decoration:none;font-weight:700;
+       padding:11px 20px;border-radius:999px;border:0;cursor:pointer;font-size:.95rem}
+  .btn:hover{background:var(--rose-dark)}
+  .btn.ghost{background:transparent;color:var(--rose);border:2px solid var(--rose)}
+  .hero{padding:56px 0 40px;text-align:center;
+        background:radial-gradient(600px 300px at 50% -60px,var(--soft),transparent)}
+  .hero-logo{width:min(300px,72vw);border-radius:50%;display:block;margin:0 auto 22px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+  footer .brand{justify-content:center}
+  footer .brand img{width:56px;height:56px}
+  .hero .kicker{color:var(--gold);font-weight:800;letter-spacing:.18em;font-size:.75rem;text-transform:uppercase}
+  .hero h1{font-size:clamp(1.9rem,6vw,3.1rem);line-height:1.15;margin:12px 0}
+  .hero h1 em{color:var(--rose);font-style:normal}
+  .hero p{color:var(--muted);max-width:560px;margin:0 auto 18px}
+  .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .trust{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 24px}
+  .trust span{background:var(--card);border:1px solid var(--line);border-radius:999px;
+              padding:6px 14px;font-size:.85rem;font-weight:700;color:var(--rose-dark)}
+  section{padding:38px 0}
+  h2{font-size:clamp(1.35rem,4vw,1.8rem);margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:22px}
+  .toolbar{display:grid;gap:12px;margin-bottom:20px}
+  .cats{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;
+        padding:8px 18px;border-radius:999px;cursor:pointer;font-size:.92rem}
+  .chip.active{background:var(--rose);border-color:var(--rose);color:#171310}
+  .controls{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.controls{grid-template-columns:2fr 1fr 1fr}}
+  .controls input,.controls select{width:100%;padding:12px 14px;border:2px solid var(--line);
+    border-radius:12px;background:var(--card);font-size:.95rem;color:var(--ink)}
+  .count{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+        overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+  .photo{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;position:relative}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .ph{width:100%;height:100%;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;color:var(--gold);border:1px solid var(--line)}
+  .photo .ph .ini{font-size:2.6rem;font-weight:850;letter-spacing:.06em;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  .photo .ph small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+  .badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#171310;font-size:.72rem;
+         font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+  .badge.terlaris{left:auto;right:12px;background:#171310;color:var(--gold);border:1px solid var(--gold)}
+  .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .cat{color:var(--gold);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .name{font-weight:750;font-size:1.02rem;line-height:1.35}
+  .price{color:var(--rose);font-weight:850;font-size:1.15rem}
+  .strike{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:.9rem;margin-left:6px}
+  .meta{color:var(--muted);font-size:.88rem}
+  .sizes{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 8px}
+  .sizes span{border:1px solid var(--line);background:var(--soft);border-radius:8px;
+              padding:2px 8px;font-size:.8rem;font-weight:650}
+  .buy{margin-top:auto;text-align:center}
+  .empty{text-align:center;color:var(--muted);padding:44px 0;display:none}
+  .note{background:var(--soft);border:1px solid var(--line);border-radius:14px;
+        padding:14px 18px;color:var(--muted);font-size:.92rem;margin-top:22px}
+  .cols{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .box h3{margin-bottom:8px;font-size:1.05rem}
+  .box p,.box li{color:var(--muted);font-size:.95rem}
+  .box ol{padding-left:20px}
+  .box li{margin-bottom:6px}
+  .num{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--rose);
+       font-weight:850;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .stores{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:640px){.stores{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:960px){.stores{grid-template-columns:repeat(4,1fr)}}
+  .store{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+         padding:20px;text-align:center;display:flex;flex-direction:column;gap:6px}
+  .store h3{font-size:1.05rem}
+  .store p{color:var(--muted);font-size:.9rem;flex:1}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:750;cursor:pointer}
+  details p{color:var(--muted);margin-top:8px;font-size:.95rem}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:var(--soft)}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.9rem;text-align:center}
+  footer .brand{color:var(--ink);margin-bottom:8px}
+  footer .flinks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+  footer .flinks a{font-weight:700;color:var(--rose)}
+  .btn.wa{background:#25D366;color:#0B2E1A}
+  .btn.wa:hover{background:#1FB457}
+  .buy-actions{margin-top:auto;display:grid;gap:8px}
+  .buy-actions .buy{margin-top:0}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:20;background:#25D366;color:#0B2E1A;
+    font-weight:850;text-decoration:none;padding:14px 20px;border-radius:999px;
+    box-shadow:0 12px 32px rgba(0,0,0,.55);border:2px solid #0B2E1A}
+  .wa-float:hover{background:#1FB457}
+  .cs-grid{display:grid;gap:16px;grid-template-columns:1fr}
+  @media(min-width:760px){.cs-grid{grid-template-columns:1fr 1.2fr}}
+  .cs-number{font-size:clamp(1.5rem,5vw,2rem);font-weight:850;color:var(--gold);letter-spacing:.02em;margin:8px 0}
+  .map-frame{width:100%;min-height:300px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+  .cs-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="assets/logo-extension-store.jpg" alt="Logo Extension Store">SHOES <span>EXTENSION</span></div>
+    <a class="btn" href="https://id.shp.ee/ZUja2Zhq" target="_blank" rel="noopener noreferrer">Buka Toko di Shopee</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="hero-logo" src="assets/logo-extension-store.jpg" alt="EXTENSION STORE, Step Up Your Style">
+    <div class="kicker">Extension Store · Step Up Your Style</div>
+    <h1>Langkah cantik,<br><em>nyaman seharian.</em></h1>
+    <p>Koleksi sandal dan sepatu pilihan dari SHOES EXTENSION, Kabupaten Bogor. Belanja aman lewat toko resmi kami, atau beli langsung via WhatsApp customer service tanpa perantara.</p>
+    <div class="trust">
+      <span>Rating Shopee 4,9 dari 68 penilaian</span>
+      <span>14 produk</span>
+      <span>Mary Jane 163 terjual</span>
+      <span>Kabupaten Bogor</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#katalog">Lihat Koleksi</a>
+      <a class="btn ghost" href="#toko-resmi">Toko Resmi Kami</a>
+      <a class="btn wa" href="https://wa.me/6285156779493?text=Halo%20Extension%20Store%2C%20saya%20mau%20bertanya%20tentang%20produk%20sandal%20dan%20sepatu%20wanita.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">Chat WhatsApp CS</a>
+    </div>
+  </div>
+</div>
+
+<section id="katalog">
+  <div class="wrap">
+    <h2>Katalog</h2>
+    <p class="sub">Saring berdasarkan kategori dan ukuran, atau cari nama modelnya.</p>
+
+    <div class="toolbar">
+      <div class="cats" id="cats">
+        <button class="chip active" data-category="all">Semua</button>
+        <button class="chip" data-category="sandal">Sandal</button>
+        <button class="chip" data-category="sepatu">Sepatu</button>
+        <button class="chip" data-category="anak">Anak</button>
+      </div>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Cari nama produk..." aria-label="Cari produk">
+        <select id="size" aria-label="Filter ukuran">
+          <option value="all">Semua ukuran</option>
+        </select>
+        <select id="sort" aria-label="Urutkan harga">
+          <option value="default">Urutkan: unggulan</option>
+          <option value="price-asc">Harga termurah</option>
+          <option value="price-desc">Harga termahal</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Tidak ada produk yang cocok. Coba longgarkan filternya ya.</p>
+    <p class="note">Harga yang tampil di katalog ini adalah harga di Shopee saat katalog disusun, dan bisa berubah mengikuti promo toko. Harga final selalu yang tampil di halaman checkout Shopee tempat kamu belanja.</p>
+  </div>
+</section>
+
+<section id="toko-resmi">
+  <div class="wrap">
+    <h2>Toko resmi kami</h2>
+    <p class="sub">SHOES EXTENSION ada di empat platform. Pilih yang paling nyaman buat kamu.</p>
+    <div class="stores">
+      <div class="store">
+        <h3>Shopee</h3>
+        <p>Rating 4,9 dari 68 penilaian, 14 produk, Mary Jane terlaris 163 terjual.</p>
+        <a class="btn" href="https://id.shp.ee/ZUja2Zhq" target="_blank" rel="noopener noreferrer">Buka di Shopee</a>
+      </div>
+      <div class="store">
+        <h3>Toco</h3>
+        <p>Belanja langsung di toko Extension Store di Toco.</p>
+        <a class="btn" href="https://toco.id/link/eh3CuLoMHcr4ffKKNVoYQW" target="_blank" rel="noopener noreferrer">Buka di Toco</a>
+      </div>
+      <div class="store">
+        <h3>Lazada</h3>
+        <p>Koleksi yang sama, checkout lewat Lazada.</p>
+        <a class="btn" href="https://s.lazada.co.id/s.04u7C3" target="_blank" rel="noopener noreferrer">Buka di Lazada</a>
+      </div>
+      <div class="store">
+        <h3>TikTok Shop</h3>
+        <p>Profil @extensionstore1, belanja sambil nonton live dan video produk.</p>
+        <a class="btn" href="https://vt.tiktok.com/ZSGBP6mXy/?page=Mall" target="_blank" rel="noopener noreferrer">Buka di TikTok Shop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="customer-service">
+  <div class="wrap">
+    <h2>Customer Service &amp; lokasi toko</h2>
+    <p class="sub">Mau beli langsung tanpa perantara toko online? Chat customer service kami, tanya stok, ukuran, warna, dan cara pembayaran serta pengirimannya.</p>
+    <div class="cs-grid">
+      <div class="box">
+        <h3>WhatsApp Customer Service</h3>
+        <p class="cs-number">0851-5677-9493</p>
+        <p>Extension Store, Bengkel Sepatu pa Aki, 9Q74+G2C, Sukaresmi, Kec. Tamansari, Kabupaten Bogor, Jawa Barat 16610. Buka pukul 08.00.</p>
+        <div class="cs-actions">
+          <a class="btn wa" href="https://wa.me/6285156779493?text=Halo%20Extension%20Store%2C%20saya%20mau%20bertanya%20tentang%20produk%20sandal%20dan%20sepatu%20wanita.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+          <a class="btn ghost" href="https://maps.app.goo.gl/pZyKb5f1K2LCjams6" target="_blank" rel="noopener noreferrer">Buka Lokasi Toko di Google Maps</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Bengkel Sepatu pa Aki</h3>
+        <p style="margin-bottom:14px">9Q74+G2C, Sukaresmi, Kec. Tamansari, Kabupaten Bogor, Jawa Barat 16610.<br>Buka pukul 08.00 · Rating Google Maps 5,0 dari 1 ulasan.</p>
+        <iframe class="map-frame" title="Peta Bengkel Sepatu pa Aki di Google Maps" src="https://www.google.com/maps?q=-6.6361816,106.7550177&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="cs-actions" style="margin-top:14px">
+          <a class="btn ghost" href="https://maps.app.goo.gl/pZyKb5f1K2LCjams6" target="_blank" rel="noopener noreferrer">Buka Lokasi Toko di Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kenapa belanja di sini</h2>
+    <p class="sub">Belanja lewat platform resmi untuk perlindungan transaksi, atau langsung via WhatsApp customer service.</p>
+    <div class="cols">
+      <div class="box">
+        <div class="num">1</div>
+        <h3>Model pilihan wanita</h3>
+        <p>Sandal dan sepatu untuk harian, kerja, sampai acara santai, plus koleksi anak perempuan.</p>
+      </div>
+      <div class="box">
+        <div class="num">2</div>
+        <h3>Info ukuran jelas</h3>
+        <p>Setiap produk mencantumkan ukuran dan warna yang tersedia, plus panduan ukuran di bawah.</p>
+      </div>
+      <div class="box">
+        <div class="num">3</div>
+        <h3>Dua cara belanja</h3>
+        <p>Checkout di Shopee, Toco, Lazada, atau TikTok Shop dengan promo platform, atau beli langsung lewat WhatsApp CS 0851-5677-9493.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cara-order">
+  <div class="wrap">
+    <h2>Cara order</h2>
+    <p class="sub">Tiga langkah lewat platform, atau chat WhatsApp untuk beli langsung.</p>
+    <div class="cols">
+      <div class="box"><div class="num">1</div><h3>Pilih produk</h3>
+        <p>Temukan sandal atau sepatu yang cocok, cek ukuran dan warnanya di katalog.</p></div>
+      <div class="box"><div class="num">2</div><h3>Klik tombol beli</h3>
+        <p>Tombol Shopee membuka halaman produk di toko resmi. Tombol WhatsApp membuka chat CS dengan nama produk sudah terisi.</p></div>
+      <div class="box"><div class="num">3</div><h3>Checkout</h3>
+        <p>Di platform, pilih varian dan pakai voucher kalau ada. Di WhatsApp, CS akan membantu stok, pembayaran, dan pengiriman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>FAQ ukuran</h2>
+    <p class="sub">Ragu soal ukuran? Baca ini dulu, atau chat WhatsApp CS 0851-5677-9493.</p>
+    <details>
+      <summary>Bagaimana cara mengukur kaki?</summary>
+      <p>Berdiri di atas kertas, tandai ujung tumit dan ujung jari terpanjang, lalu ukur jaraknya dalam sentimeter. Ukur sore hari saat kaki sedikit mengembang, dan pakai kaki yang lebih besar sebagai patokan.</p>
+    </details>
+    <details>
+      <summary>Panduan ukuran umum wanita dewasa</summary>
+      <table>
+        <tr><th>Ukuran</th><th>Panjang kaki (cm)</th></tr>
+        <tr><td>36</td><td>22,5</td></tr>
+        <tr><td>37</td><td>23,0</td></tr>
+        <tr><td>38</td><td>23,5</td></tr>
+        <tr><td>39</td><td>24,0</td></tr>
+        <tr><td>40</td><td>24,5</td></tr>
+        <tr><td>41</td><td>25,0</td></tr>
+        <tr><td>42</td><td>25,5</td></tr>
+      </table>
+      <p>Ini patokan umum, tiap model bisa beda sedikit. Kalau kaki lebar atau di antara dua ukuran, biasanya naik satu ukuran lebih nyaman.</p>
+    </details>
+    <details>
+      <summary>Ukuran tidak pas, bisa tukar?</summary>
+      <p>Ikuti kebijakan toko dan platform yang tertera di halaman produk. Chat toko atau WhatsApp CS dulu sebelum membuka paket supaya dibantu prosesnya.</p>
+    </details>
+    <details>
+      <summary>Harga di web ini sama dengan di platform?</summary>
+      <p>Harga katalog ini diambil dari Shopee. Harga bisa berubah mengikuti promo toko, jadi harga final selalu yang tampil saat checkout di Shopee.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="assets/logo-extension-store.jpg" alt="Logo Extension Store">SHOES <span style="color:var(--rose)">EXTENSION</span></div>
+    <p>Sandal dan sepatu wanita dari Extension Store, Bengkel Sepatu pa Aki, 9Q74+G2C, Sukaresmi, Kec. Tamansari, Kabupaten Bogor, Jawa Barat 16610. Buka pukul 08.00. Belanja di toko resmi kami atau beli langsung via WhatsApp CS 0851-5677-9493.</p>
+    <div class="flinks">
+      <a href="https://id.shp.ee/ZUja2Zhq" target="_blank" rel="noopener noreferrer">Shopee</a>
+      <a href="https://toco.id/link/eh3CuLoMHcr4ffKKNVoYQW" target="_blank" rel="noopener noreferrer">Toco</a>
+      <a href="https://s.lazada.co.id/s.04u7C3" target="_blank" rel="noopener noreferrer">Lazada</a>
+      <a href="https://vt.tiktok.com/ZSGBP6mXy/?page=Mall" target="_blank" rel="noopener noreferrer">TikTok Shop</a>
+      <a href="https://wa.me/6285156779493?text=Halo%20Extension%20Store%2C%20saya%20mau%20bertanya%20tentang%20produk%20sandal%20dan%20sepatu%20wanita.%20Terima%20kasih." target="_blank" rel="noopener noreferrer">WhatsApp CS</a>
+      <a href="https://maps.app.goo.gl/pZyKb5f1K2LCjams6" target="_blank" rel="noopener noreferrer">Buka Lokasi Toko di Google Maps</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285156779493?text=Halo%20Extension%20Store%2C%20saya%20mau%20bertanya%20tentang%20produk%20sandal%20dan%20sepatu%20wanita.%20Terima%20kasih." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Customer Service Extension Store">WhatsApp CS</a>
+
+<script>
+/* ============================================================
+   DATA PRODUK ASLI SHOES EXTENSION — HARGA SHOPEE
+   Terverifikasi dari pembacaan toko Shopee Agay
+   14 Des 2026 pukul 03.55 WIB. Semua harga, harga coret, rating,
+   terjual, dan tombol beli dari Shopee. Harga bisa berubah
+   mengikuti promo toko.
+   - nama         : nama jualan produk
+   - kategori     : "sandal", "sepatu", atau "anak"
+   - harga        : harga rupiah tanpa titik (harga terendah bila rentang)
+   - hargaMax     : harga tertinggi bila rentang, 0 bila harga tunggal
+   - hargaCoret   : harga coret terendah, 0 bila tidak ada
+   - hargaCoretMax: harga coret tertinggi bila rentang, 0 bila tunggal
+   - ukuran       : daftar ukuran, kosongkan [] bila tidak diketahui
+   - warna        : daftar warna, kosongkan [] bila tidak diketahui
+   - foto         : path foto lokal, kosongkan "" untuk placeholder
+   - link         : link produk di Shopee
+   - platform     : label tombol beli, selalu "Shopee"
+   - terjual      : jumlah terjual di Shopee
+   - rating       : rating produk, 0 bila tidak ada penilaian
+   - penilaian    : jumlah penilaian produk
+   - terlaris     : true hanya untuk produk terlaris
+   - warnaUtama   : warna dasar placeholder grafis hitam-emas
+   ============================================================ */
+const PRODUK = [
+  { nama:"Sepatu Mary Jane Hitam Elegan Tali Gesper Pita", kategori:"sepatu",
+    harga:61348, hargaMax:0, hargaCoret:115750, hargaCoretMax:0,
+    ukuran:[36,37,38,39,40], warna:["Hitam","Brown","Krem","Marun"],
+    foto:"foto/mary-jane-hitam.jpg", platform:"Shopee", terjual:163, rating:4.9, penilaian:55,
+    terlaris:true, warnaUtama:"#171310",
+    link:"https://shopee.co.id/Sepatu-Mary-Jane-Wanita-Hitam-Elegan-Flat-Shoes-Tali-Gesper-Pita-Sepatu-Kerja-Casual-by-EXTENSION-i.1259320853.56654666749" },
+  { nama:"Sepatu Mary Jane Merah Aesthetic Pita Tali Gesper", kategori:"sepatu",
+    harga:61348, hargaMax:0, hargaCoret:115750, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:2, rating:5.0, penilaian:1, warnaUtama:"#241612",
+    link:"https://shopee.co.id/Sepatu-Mary-Jane-Wanita-Merah-Aesthetic-Flat-Shoes-Pita-Lucu-Tali-Gesper-Sepatu-Casual-Pesta-Elegan-Korea-Style-By-EXTENSION-i.1259320853.49708349512" },
+  { nama:"Sandal Pesta Anak Perempuan Glitter Diamond Heels Pendek", kategori:"anak",
+    harga:48685, hargaMax:0, hargaCoret:74900, hargaCoretMax:0,
+    ukuran:[31,32,33,34,35], warna:["Hitam","Mocca","Abu-abu"],
+    foto:"foto/sandal-anak-heels-diamond-glitter.jpg", platform:"Shopee", terjual:0, rating:0, penilaian:0, warnaUtama:"#1D1710",
+    link:"https://shopee.co.id/Sandal-Pesta-Anak-Perempuan-Glitter-Diamond-Heels-Pendek-Size-31-35-Sandal-Anak-Perempuan-Fashion-Tali-Berlian-Hak-Pendek-Hitam-Mocca-Abu-Abu-Sandal-Anak-Perempuan-Heels-Pendek-Strap-Diamond-Glitter-Ukuran-31-35-Hitam-Mocca-Abu-Abu-i.1259320853.46461969354" },
+  { nama:"Sepatu Flat Wanita Pointed Toe Aksen Tali Kulit Sintetis", kategori:"sepatu",
+    harga:59275, hargaMax:0, hargaCoret:118550, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:1, rating:5.0, penilaian:1, warnaUtama:"#201A12",
+    link:"https://shopee.co.id/Sepatu-Flat-Wanita-Pointed-Toe-Elegan-Ujung-Lancip-Aksen-Tali-Sepatu-Kerja-Kantor-Formal-Nyaman-Kulit-Sintetis-By-EXTENSION-i.1259320853.48954857464" },
+  { nama:"Sepatu Mary Jane Hitam Aesthetic Pita Tali Gesper", kategori:"sepatu",
+    harga:61348, hargaMax:0, hargaCoret:115750, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:3, rating:0, penilaian:0, warnaUtama:"#171310",
+    link:"https://shopee.co.id/Sepatu-Mary-Jane-Wanita-Hitam-Aesthetic-Flat-Shoes-Pita-Lucu-Tali-Gesper-Sepatu-Casual-Elegan-Nyaman-Korea-Style-EXTENSION-i.1259320853.54158956536" },
+  { nama:"Sepatu Flat Wanita Pita Anyaman Tali Depan", kategori:"sepatu",
+    harga:118550, hargaMax:0, hargaCoret:0, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:0, rating:0, penilaian:0, warnaUtama:"#221B13",
+    link:"https://shopee.co.id/EXTENSION-sepatu-flat-pita-sepatu-flat-bow-sepatu-flat-tali-depan-sepatu-flat-anyaman-sepatu-wanita-simple-elegan-sepatu-wanita-model-kantor-i.1259320853.46254843590" },
+  { nama:"Sandal Heels Wanita Kupu-Kupu Glitter Bening", kategori:"sandal",
+    harga:96663, hargaMax:100513, hargaCoret:175750, hargaCoretMax:182750,
+    ukuran:[37,38,39,40,41,42], warna:[],
+    foto:"foto/sandal-heels-kupu-kupu-glitter.jpg", platform:"Shopee", terjual:2, rating:5.0, penilaian:2, warnaUtama:"#241612",
+    link:"https://shopee.co.id/sandal-heels-wanita-elegan-sandal-wanita-kupu-kupu-glitter-sandal-wanita-heels-bening-sandal-wanita-pesta-cantik-sandal-jelly-wanita-kekinian-sandal-wanita-korea-style-sandal-wanita-transparan-elegan-sandal-wanita-casual-party-sandal-wanita-aesthetic-i.1259320853.42780970873" },
+  { nama:"Sepatu Flat Wanita Hitam Simple Elegan Kerja Kantor", kategori:"sepatu",
+    harga:59275, hargaMax:0, hargaCoret:118550, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"foto/flat-shoes-premium-hitam.jpg", platform:"Shopee", terjual:0, rating:0, penilaian:0, warnaUtama:"#171310",
+    link:"https://shopee.co.id/Sepatu-Flat-Wanita-Hitam-Flat-Shoes-Kerja-Kantor-Formal-Nyaman-Model-Simple-Elegan-By-EXTENSION-i.1259320853.27944043636" },
+  { nama:"Sepatu Flat Wanita Anyaman Aksen Kepang", kategori:"sepatu",
+    harga:57875, hargaMax:0, hargaCoret:115750, hargaCoretMax:0,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:10, rating:5.0, penilaian:6, warnaUtama:"#201A12",
+    link:"https://shopee.co.id/Sepatu-Flat-Wanita-Anyaman-Aksen-Kepang-Elegan-Sepatu-Kantor-Rapi-Dewasa-Nyaman-By-EXTENSION-i.1259320853.46154788679" },
+  { nama:"Sepatu Flat Wanita Pointed Toe Pita Depan", kategori:"sepatu",
+    harga:59225, hargaMax:59475, hargaCoret:118450, hargaCoretMax:118950,
+    ukuran:[], warna:[],
+    foto:"foto/sepatu-hitam-pointed-pita.jpg", platform:"Shopee", terjual:2, rating:5.0, penilaian:2, warnaUtama:"#1D1710",
+    link:"https://shopee.co.id/Sepatu-Flat-Wanita-Pointed-Toe-Elegan-Ujung-Lancip-Pita-Depan-Aesthetic-Sepatu-Kerja-Formal-Nyaman-By-EXTENSION-i.1259320853.45954834319" },
+  { nama:"Sepatu Mule Heels Wanita Glossy Patent Pita Kristal Hak 3cm", kategori:"sepatu",
+    harga:82908, hargaMax:0, hargaCoret:127550, hargaCoretMax:0,
+    ukuran:[37,38,39,40,41], warna:[],
+    foto:"foto/mule-heels-glossy.jpg", platform:"Shopee", terjual:1, rating:0, penilaian:0, warnaUtama:"#221B13",
+    link:"https://shopee.co.id/Sepatu-Mule-Heels-Wanita-Glossy-Patent-Premium-Soft-Pointed-Toe-Pita-Kristal-Tali-Ganda-Geser-Emas-Hak-3cm-Extension-Store-i.1259320853.29094922099" },
+  { nama:"Selop Anak Perempuan Pointed Toe", kategori:"anak",
+    harga:48685, hargaMax:0, hargaCoret:74900, hargaCoretMax:0,
+    ukuran:[31,32,33,34,35], warna:[],
+    foto:"foto/selop-anak-pointed-toe.jpg", platform:"Shopee", terjual:0, rating:0, penilaian:0, warnaUtama:"#241612",
+    link:"https://shopee.co.id/Selop-Anak-Perempuan-Kekinian-Pointed-Toe-Fashion-Size-31-32-33-34-35-selop-anak-perempuan-premium-i.1259320853.53561955547" },
+  { nama:"Sandal Anak Perempuan Double Strap Diamond", kategori:"anak",
+    harga:48685, hargaMax:0, hargaCoret:74900, hargaCoretMax:0,
+    ukuran:[31,32,33,34,35], warna:["Hitam","Mocca","Abu-abu"],
+    foto:"foto/sandal-anak-double-strap-diamond.jpg", platform:"Shopee", terjual:0, rating:0, penilaian:0, warnaUtama:"#1D1710",
+    link:"https://shopee.co.id/Sandal-Anak-Perempuan-Double-Strap-Diamond-Size-31-35-Hitam-Mocca-Abu-Abu-Sandal-Pesta-Anak-i.1259320853.50211955745" },
+  { nama:"Sepatu Flat Wanita Hitam Pointed Toe", kategori:"sepatu",
+    harga:59225, hargaMax:59925, hargaCoret:118450, hargaCoretMax:119850,
+    ukuran:[], warna:[],
+    foto:"", platform:"Shopee", terjual:2, rating:5.0, penilaian:1, warnaUtama:"#171310",
+    link:"https://shopee.co.id/Sepatu-Flat-Wanita-Hitam-Pointed-Toe-Ujung-Lancip-Elegan-Sepatu-Kerja-Kantor-Nyaman-By-EXTENSION-i.1259320853.47254725061" }
+];
+
+const state = { category:"all", size:"all", query:"", sort:"default" };
+const grid = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+const sizeSelect = document.getElementById("size");
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function rupiah(n){
+  return "Rp" + Number(n).toLocaleString("id-ID");
+}
+function inisial(nama){
+  return nama.split(/\s+/).filter(Boolean).slice(0,2)
+    .map(w=>w[0].toUpperCase()).join("");
+}
+function placeholder(p){
+  const label = p.kategori === "anak" ? "Anak Perempuan"
+    : p.kategori === "sepatu" ? "Sepatu Wanita" : "Sandal Wanita";
+  return '<div class="ph" style="background:linear-gradient(150deg,' +
+    esc(p.warnaUtama) + ' 0%,#0D0B09 55%,#3A2D1A 130%)">' +
+    '<span class="ini">' + esc(inisial(p.nama)) + "</span>" +
+    "<small>SHOES EXTENSION</small><small>" + esc(label) + "</small></div>";
+}
+function visibleProducts(){
+  const q = state.query.trim().toLowerCase();
+  const items = PRODUK.filter(p =>
+    (state.category === "all" || p.kategori === state.category) &&
+    (state.size === "all" || p.ukuran.includes(Number(state.size))) &&
+    (p.nama.toLowerCase().includes(q) ||
+     p.warna.join(" ").toLowerCase().includes(q)));
+  if (state.sort === "price-asc") items.sort((a,b)=>a.harga-b.harga);
+  if (state.sort === "price-desc") items.sort((a,b)=>b.harga-a.harga);
+  return items;
+}
+function render(){
+  const items = visibleProducts();
+  countEl.textContent = "Menampilkan " + items.length + " dari " + PRODUK.length + " produk";
+  emptyEl.style.display = items.length ? "none" : "block";
+  grid.innerHTML = items.map(p => {
+    const photo = p.foto
+      ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '" loading="lazy">'
+      : placeholder(p);
+    const diskon = p.hargaCoret > p.harga
+      ? Math.round((1 - p.harga / p.hargaCoret) * 100) : 0;
+    const catLabel = p.kategori === "anak" ? "Anak" : p.kategori;
+    const hargaTampil = p.hargaMax > p.harga
+      ? rupiah(p.harga) + "\u2013" + rupiah(p.hargaMax) : rupiah(p.harga);
+    const coretTampil = p.hargaCoretMax > p.hargaCoret
+      ? rupiah(p.hargaCoret) + "\u2013" + rupiah(p.hargaCoretMax) : rupiah(p.hargaCoret);
+    const meta = [];
+    if (p.warna.length) meta.push("Warna: " + p.warna.join(", "));
+    if (p.rating) meta.push("Rating " + String(p.rating).replace(".", ",") +
+      (p.penilaian ? " (" + p.penilaian + " penilaian)" : ""));
+    if (p.terjual) meta.push("Terjual " + p.terjual);
+    return '<article class="card">' +
+      '<div class="photo">' + photo +
+        (diskon ? '<span class="badge">-' + diskon + '%</span>' : "") +
+        (p.terlaris ? '<span class="badge terlaris">Terlaris</span>' : "") + "</div>" +
+      '<div class="body">' +
+        '<div class="cat">' + esc(catLabel) + "</div>" +
+        '<div class="name">' + esc(p.nama) + "</div>" +
+        '<div><span class="price">' + hargaTampil + "</span>" +
+          (p.hargaCoret > p.harga
+            ? '<span class="strike">' + coretTampil + "</span>" : "") +
+        "</div>" +
+        (meta.length ? '<div class="meta">' + esc(meta.join(" · ")) + "</div>" : "") +
+        (p.ukuran.length
+          ? '<div class="sizes">' + p.ukuran.map(u=>"<span>"+esc(u)+"</span>").join("") + "</div>"
+          : "") +
+        '<div class="buy-actions">' +
+          '<a class="btn buy" href="' + esc(p.link) +
+            '" target="_blank" rel="noopener noreferrer">Beli di ' + esc(p.platform) + "</a>" +
+          '<a class="btn wa buy" href="https://wa.me/6285156779493?text=' +
+            encodeURIComponent("Halo Extension Store, saya mau bertanya tentang produk " + p.nama + ". Apakah stoknya tersedia? Terima kasih.") +
+            '" target="_blank" rel="noopener noreferrer">Beli Langsung via WhatsApp</a>' +
+        "</div>" +
+      "</div></article>";
+  }).join("");
+}
+
+/* Isi pilihan ukuran dari data produk */
+[...new Set(PRODUK.flatMap(p=>p.ukuran))].sort((a,b)=>a-b).forEach(u=>{
+  const o=document.createElement("option"); o.value=u; o.textContent="Ukuran "+u;
+  sizeSelect.appendChild(o);
+});
+
+document.getElementById("cats").addEventListener("click", e=>{
+  const btn = e.target.closest("[data-category]"); if(!btn) return;
+  document.querySelectorAll("#cats .chip").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  state.category = btn.dataset.category; render();
+});
+document.getElementById("search").addEventListener("input", e=>{
+  state.query = e.target.value; render();
+});
+sizeSelect.addEventListener("change", e=>{ state.size = e.target.value; render(); });
+document.getElementById("sort").addEventListener("change", e=>{
+  state.sort = e.target.value; render();
+});
+render();
+</script>
+</body>
+</html>
